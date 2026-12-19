@@ -1,142 +1,169 @@
-# 🤖 DIO Agent
+# Processo e Aprendizado — Agent: Cibersegurança
 
-> Seu mentor com Inteligência Artificial para aprender mais e melhor na [DIO](https://dio.me).
+## 1. Objetivo do desafio
 
-O **DIO Agent** é um agente de IA que acompanha você na sua jornada de estudos. Ele conhece as experiências da DIO (Bootcamps, Formações, Cursos, Desafios e muito mais) e ajuda você a estudar, praticar e planejar a sua carreira.
+O objetivo deste desafio foi evoluir o DIO Agent, especializando-o como um mentor de cibersegurança.
 
-Você não precisa saber programar nem instalar nada complicado. Em **3 passos**, o seu mentor está pronto para usar.
+A proposta consiste em ampliar o conhecimento do agente para que ele seja capaz de auxiliar na identificação, análise, avaliação de riscos e mitigação de vulnerabilidades em aplicações e infraestruturas.
 
----
+Além disso, o desafio busca explorar a estrutura do Hermes, compreendendo como skills, arquivos de conhecimento e configurações de persona podem modificar e especializar o comportamento de um agente.
 
-## ✨ Três palavras para começar
+## 2. Preparação do ambiente
 
-- 🧠 **Agente de IA:** um chatbot responde perguntas. Um *agente* vai além: lê, planeja e executa passos para ajudar você a alcançar um objetivo. É a diferença entre alguém que explica o caminho e alguém que caminha junto com você.
-- 🖥️ **Harness:** é o programa onde o agente roda. O agente é o mentor, e o harness é a sala onde vocês se encontram. O mesmo mentor atende em salas diferentes, por isso o DIO Agent funciona em vários harnesses.
-- 🧩 **Skill:** é uma habilidade do agente, descrita em um guia passo a passo. Você não precisa chamar a skill: o agente percebe o que você precisa e usa a certa sozinho.
+Para iniciar o desenvolvimento, realizei a instalação do Hermes e no VSCode, além de clonar o repositório original do projeto DIO Agent.
 
-Esses e outros termos estão no [Glossário](docs/glossary.md).
+Com o repositório disponível localmente, utilizei o Visual Studio Code para visualizar e editar os arquivos, mantendo a estrutura original do projeto.
 
----
+## 3. Desenvolvimento da especialização
 
-## 🚀 Comece em 3 passos
+A especialização do agente foi dividida em três partes principais: criação de skills, inclusão de conhecimento e atualização da persona.
 
-### 1️⃣ Instale um harness
+### 3.1. Skill de análise de vulnerabilidades
 
-Recomendamos o **Google Antigravity**, que tem limites de uso generosos para quem está começando. Mas qualquer harness da lista funciona: escolha um e siga a instalação da documentação oficial dele.
+Foi desenvolvida a skill `vulnerability-analysis`, responsável por orientar o agente durante análises de segurança.
 
-| Harness | Documentação oficial |
-|---------|----------------------|
-| Google Antigravity (recomendado) | https://antigravity.google/docs |
-| Claude Code | https://code.claude.com/docs |
-| Codex | https://developers.openai.com/codex |
-| OpenCode | https://opencode.ai/docs |
-| Hermes | https://hermes-agent.nousresearch.com/docs |
+O arquivo principal foi criado em:
 
-### 2️⃣ Baixe o DIO Agent e abra no harness
+`skills/vulnerability-analysis/SKILL.md`
 
-Baixe este repositório do jeito mais simples para você:
+A skill estabelece um processo de análise que contempla:
 
-- **Com Git:** no terminal, rode `git clone https://github.com/digitalinnovationone/dio-agent.git`
-- **Sem Git:** no topo desta página, clique no botão verde **Code**, depois em **Download ZIP**, e extraia a pasta.
+- Compreensão do contexto e do ambiente analisado.
+- Identificação de possíveis vulnerabilidades.
+- Avaliação de impacto e probabilidade.
+- Classificação da severidade dos riscos.
+- Recomendações de correção e mitigação.
+- Validação das medidas de segurança.
 
-Depois, abra no harness a pasta do projeto, a que tem o arquivo `AGENTS.md` (pelo Git, ela se chama `dio-agent`; pelo .zip, `dio-agent-main`). O harness lê esse arquivo sozinho, e o agente já sabe quem é: o seu mentor de estudos da DIO.
+Também foram incluídas referências a padrões e materiais reconhecidos na área, como OWASP, CWE e MITRE ATT&CK.
 
-### 3️⃣ Converse
+### 3.2. Skill de testes de segurança
 
-Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [modelos de prompt](#-modelos-de-prompt) abaixo: quanto mais contexto você dá, melhor o agente ajuda.
+Como segunda especialização, foi feita a criação da skill `security-testing`.
 
----
+Seu objetivo é orientar o agente no planejamento, execução controlada e documentação de testes de segurança em ambientes próprios ou autorizados.
 
-## 🧩 As skills do agente
+Arquivo previsto:
 
-| Skill | Para que serve | Experimente pedir |
-|-------|----------------|-------------------|
-| [Plano de estudos](skills/study-plan/SKILL.md) | Organiza o que estudar, em que ordem e em quanto tempo | "Quero concluir este Bootcamp em 2 meses, me ajuda?" |
-| [Destravar desafio](skills/unblock-challenge/SKILL.md) | Conduz você até a solução de um desafio, sem dar a resposta pronta | "Travei nesse desafio, me ajuda?" |
-| [Explicar conceito](skills/explain-concept/SKILL.md) | Explica conceitos de forma simples, com analogias e exemplos | "Não entendi o que é uma API." |
-| [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
-| [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
-| [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+`skills/security-testing/SKILL.md`
 
-A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
+Essa skill complementa a análise de vulnerabilidades, oferecendo orientações para atividades de testes de segurança.
 
----
+### 3.3. Base de conhecimento
 
-## 📝 Modelos de prompt
+Foi elaborado o arquivo:
 
-Copie, preencha o que está entre colchetes e envie. Não precisa de formato perfeito: o agente pede mais detalhes se precisar.
+`agent/knowledge/security-basics.md`
 
-**🗺️ Plano de estudos**
+Esse documento reúne conceitos fundamentais de cibersegurança, incluindo:
 
-```
-Quero montar um plano de estudos.
-- Meu objetivo: [ex: ser dev back-end, concluir um Bootcamp]
-- O que quero fazer na DIO: [link ou nome do Bootcamp, Formação, Aceleração ou Carreira]
-- O que já tenho: [um plano de ação ou de estudos, se tiver]
-- Meu nível hoje: [iniciante, intermediário, avançado]
-- Tempo disponível: [ex: 1 hora por dia, de segunda a sexta]
-```
+- Segurança da Informação.
+- Vulnerabilidades, ameaças e riscos.
+- Tríade CIA: confidencialidade, integridade e disponibilidade.
+- Exemplos de vulnerabilidades comuns, como SQL Injection e XSS.
+- Avaliação de riscos e severidade.
+- Boas práticas de desenvolvimento seguro.
+- Referências para aprofundamento.
 
-**🔓 Destravar desafio**
+A intenção é fornecer ao agente uma base conceitual para fundamentar suas análises e recomendações.
 
-```
-Estou travado em um Desafio de [Código, Projeto ou Criativo] da DIO.
-- O que o desafio pede: [cole o enunciado ou, no Desafio de Projeto, o link do repositório do desafio]
-- Onde eu travei: [explique o ponto da dificuldade]
-- Meu código ou repositório: [cole o código ou o link, se tiver]
-Me ajuda a destravar sem dar a resposta pronta.
-```
+### 3.4. Atualização da persona
 
-**💡 Explicar conceito**
+Também foi proposto acrescentar uma seção de especialização em cibersegurança ao arquivo:
 
-```
-Me explica o conceito de [ex: API, laço de repetição, herança].
-- Meu nível: [nunca vi, já ouvi falar, quero aprofundar]
-```
+`agent/persona.md`
 
-**🧭 Caminho AI Builder**
+Essa atualização orienta o comportamento do agente para atuar como mentor, utilizando a skill de análise de vulnerabilidades, investigando o contexto antes de recomendar soluções e explicando conceitos técnicos de maneira didática.
 
-```
-Quero escolher meu próximo passo na Carreira AI Builder.
-- O que quero construir com IA: [ex: um produto para o meu negócio, um software, agentes que automatizam processos, ainda não sei]
-- Minha experiência com programação: [nenhuma, o básico, trabalho com desenvolvimento]
-- Meu objetivo: [ex: mudar de carreira, tirar uma ideia do papel]
-```
+### 3.5. Registro das skills
 
----
+Para integrar as novas especializações à documentação do projeto, foi proposta a inclusão das respectivas entradas na tabela de skills do arquivo `AGENTS.md`.
 
-## 🔄 Mantenha o DIO Agent atualizado
+Dessa forma, o agente possui orientações sobre quando utilizar cada especialização.
 
-O DIO Agent evolui com o tempo. Se você usou Git, rode `git pull` no terminal, dentro da pasta (ou peça para o próprio agente rodar). Se baixou o .zip, baixe de novo.
+## 4. Laboratório de SQL Injection
 
----
+Para compreender na prática uma vulnerabilidade comum em aplicações, foi desenvolvido um pequeno exemplo utilizando Python e SQLite.
 
-## 🗂️ Estrutura do repositório
+O exemplo implementa um sistema simples de autenticação, com uma consulta SQL construída por meio da interpolação direta dos dados fornecidos pelo usuário.
 
-```
-dio-agent/
-├── README.md                Este guia
-├── AGENTS.md                Definição do agente (lida pelo harness)
-├── CLAUDE.md                Atalho para o Claude Code
-├── agent/
-│   ├── persona.md           A personalidade e o tom do agente
-│   └── knowledge/           O que o agente sabe sobre a DIO
-├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
-└── docs/
-    ├── glossary.md          Glossário de termos
-    └── youcom-mcp.md        Como conectar a busca do You.com
-```
+Essa abordagem permite demonstrar o problema da SQL Injection: entradas não confiáveis são incorporadas diretamente à estrutura da consulta SQL.
 
----
+### 4.1. Resultado do uso do agent
 
-## 🤝 Contribua
+Após a execução do prompt abaixo:
 
-Tem uma ideia de skill? Veja [como criar uma skill](skills/README.md) e abra um pull request.
+````
+Atue como um especialista em AppSec. Leia o arquivo app-before.py nesta pasta.
+Identifique se existe alguma vulnerabilidade crítica, explique como um atacante poderia explorá-la, cite a técnica correspondente no MITRE ATT&CK e reescreva o código corrigindo a falha de forma segura
+````
 
----
+O agent retornou:
 
-## 💬 Sobre este projeto
+`````
+☤ Hermes
+A falha confirmada é SQL Injection em agent/app-before.py. Não há evidência suficiente para classificá-la como crítica só com esse trecho: se o login estiver
+acessível a usuários externos, a falha pode permitir contornar a autenticação; a severidade final depende da exposição e dos privilégios da aplicação.
 
-O DIO Agent foi criado para acompanhar você nos Bootcamps e Formações da DIO. A ideia é simples: aprender na era da IA fica mais fácil quando você tem um mentor disponível a qualquer hora.
+Um atacante poderia fornecer uma entrada que alterasse a lógica da consulta, em vez de ser tratada como dado. Não vou detalhar uma sequência de exploração, mas
+esse risco é eliminado usando parâmetros SQL.
 
-Bons estudos, e vem com a gente. 🚀
+Classificação: CWE-89 — Improper Neutralization of Special Elements used in an SQL Command. Se a aplicação estiver exposta publicamente, a técnica MITRE ATT&CK
+relacionada é T1190 — Exploit Public-Facing Application: https://attack.mitre.org/techniques/T1190/
+
+Reescrevi agent/app-before.py para usar consulta parametrizada e armazenar/verificar senhas com PBKDF2, salt aleatório e comparação em tempo constante. Também
+mantive uma resposta genérica para login negado e garanti o fechamento da conexão.
+
+Validação executada: sintaxe, login válido, senha incorreta e entrada especial negada sem alterar os registros do banco.
+
+Atenção: a versão nova espera uma coluna password_hash e hashes no formato gerado por gerar_hash_senha. Será necessário adaptar o esquema e o cadastro ou
+redefinição de senhas antes de usá-la com o banco atual.
+`````
+
+E também corrigiu as vulnerabilidades do arquivo **app-before.py**, salvei sua correção no arquivo **app-after.py** para fins de comparação e documentação
+
+## 4.2. Uso da skill de testes
+
+Também solicitei ao agent para realziar os testes no arquivo app-before com o prompt abaixo:
+
+````
+Atue como um especialista em AppSec. Leia o arquivo app-before.py nesta pasta.
+Me ajude a realizar testes de segurança para este arquivo
+````
+
+Este foi o resultado do prompt:
+
+````
+Testei agent/app-before.py com um banco SQLite temporário e isolado:
+
+- Credenciais válidas: acesso permitido.
+- Senha incorreta: acesso negado.
+- Entrada que tenta alterar a lógica da consulta: acesso indevido permitido.
+
+Resultado: o teste confirmou a SQL Injection em app-before.py. A versão app-after.py negou essa mesma entrada nos testes executados. Não alterei os arquivos do
+projeto; os testes foram temporários e não cobrem todas as falhas possíveis.
+
+````
+
+## 5. Aprendizados
+
+Durante o desenvolvimento, foi possível compreender melhor como a estrutura de um agente pode ser organizada e especializada.
+
+Os principais aprendizados foram:
+
+- **Skills:** permitem organizar instruções específicas para determinadas atividades, tornando o comportamento do agente mais direcionado.
+- **Base de conhecimento:** fornece conceitos e referências que ajudam a fundamentar as respostas.
+- **Persona:** estabelece a identidade, o comportamento e as diretrizes gerais do agente.
+- **Segurança no desenvolvimento:** pequenas decisões de implementação, como a utilização de consultas parametrizadas, podem evitar vulnerabilidades importantes.
+- **Análise de riscos:** identificar uma vulnerabilidade não é suficiente; também é necessário compreender seu impacto, probabilidade e possíveis consequências.
+
+Outro aprendizado importante foi compreender que um agente especializado não deve apenas apresentar soluções, mas também investigar o contexto, explicar suas recomendações e reconhecer quando não possui informações suficientes para concluir uma análise.
+
+
+## 6. Conclusão
+
+O desenvolvimento deste projeto permitiu explorar a especialização de agentes de IA por meio da organização de skills, bases de conhecimento e configurações de comportamento.
+
+Além da implementação, o laboratório de SQL Injection proporcionou uma oportunidade de relacionar os conceitos estudados com um exemplo prático de desenvolvimento inseguro e sua respectiva mitigação.
+
+O resultado esperado é um agente capaz de atuar como mentor de cibersegurança, auxiliando estudantes na compreensão de vulnerabilidades, avaliação de riscos e aplicação de boas práticas de segurança.
